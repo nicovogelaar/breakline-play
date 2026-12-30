@@ -26,8 +26,8 @@
         true,
       );
     </script>
-    <script type="module" crossorigin src="./assets/index-BnvPoV8k.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-DhpQT3xl.css">
+    <script type="module" crossorigin src="./assets/index-euLlbwPl.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DnkeugCG.css">
   </head>
   <body>
     <div id="loading" role="status">
@@ -307,6 +307,7 @@
           <span id="fps-counter" hidden><span id="fps-rate">— FPS</span><span id="fps-note" hidden></span></span>
           <span id="offscreen-A" class="objective-pointer" hidden><i></i> <b></b></span>
           <span id="offscreen-B" class="objective-pointer" hidden><i></i> <b></b></span>
+          <p id="countdown" role="timer" aria-label="Seconds to the start" hidden></p>
           <button id="play-fullscreen" type="button" hidden>Play full screen</button>
           <div id="sentry-panel" role="group" aria-label="Sentry" hidden>
             <div><strong>Sentry</strong><span id="sentry-status" aria-live="polite"></span></div>
@@ -316,6 +317,11 @@
           <div id="result" class="result" hidden>
             <h2 id="outcome" aria-live="polite"></h2>
             <button id="retry" type="button" aria-describedby="outcome">Retry</button>
+          </div>
+          <p id="friend-wait" role="status" hidden></p>
+          <div id="friend-gone" class="result" role="alert" hidden>
+            <h2></h2>
+            <button type="button">New match</button>
           </div>
         </div>
         <div id="nuclear-banner" role="alert" hidden>
@@ -512,7 +518,9 @@
           <div class="interaction-status">
             <div id="interaction" hidden>
               <label for="arm-progress">
-                <span class="keyboard-hint">Hold <kbd>F</kbd> to arm<span id="hero-target"></span></span>
+                <span class="keyboard-hint"
+                  >Hold <kbd>F</kbd> to <span id="hero-task">arm</span><span id="hero-target"></span
+                ></span>
                 <span class="touch-hint">Arming A</span>
               </label>
               <progress id="arm-progress" value="0"></progress>
@@ -704,7 +712,8 @@
             <label class="pause-switch" id="pause-fullscreen-row"
               ><input id="pause-fullscreen" type="checkbox" /><span>Full screen</span></label
             ><label class="pause-switch"><input id="pause-smooth" type="checkbox" /><span>Smooth movement</span></label
-            ><label class="pause-switch"><input id="pause-inspect" type="checkbox" /><span>Inspect AI</span></label
+            ><label class="pause-switch" id="pause-inspect-row"
+              ><input id="pause-inspect" type="checkbox" /><span>Inspect AI</span></label
             ><label class="pause-switch"><input id="pause-fps" type="checkbox" /><span>Show frame rate</span></label>
           </div>
         </section>
@@ -753,6 +762,30 @@
             </div>
           </dl>
         </section>
+      </div>
+    </div>
+    <div id="lobby" class="menu" role="dialog" aria-modal="true" aria-labelledby="lobby-title" hidden>
+      <div id="lobby-scene" class="menu-scene" aria-hidden="true"></div>
+      <div class="menu-card">
+        <header>
+          <h2 id="lobby-title">Play with a friend</h2>
+        </header>
+        <div class="menu-body">
+          <p id="lobby-match" hidden></p>
+          <div id="lobby-invite" hidden>
+            <label for="lobby-link">Send this link to your friend</label>
+            <div class="lobby-link">
+              <input id="lobby-link" type="text" readonly />
+              <button id="lobby-copy" type="button">Copy link</button>
+            </div>
+            <p id="lobby-until"></p>
+          </div>
+          <p id="lobby-status" role="status"></p>
+        </div>
+        <footer>
+          <button id="lobby-leave" type="button">Cancel</button>
+          <button id="lobby-again" type="button" hidden></button>
+        </footer>
       </div>
     </div>
     <div id="menu" class="menu" role="dialog" aria-modal="true" aria-labelledby="menu-title" hidden>
@@ -851,6 +884,14 @@
                 <label><input id="menu-level-hard" type="radio" name="level" value="hard" /><span>Hard</span></label>
               </div>
               <p id="menu-level-hint" aria-live="polite"></p>
+            </fieldset>
+            <fieldset id="menu-team-row" class="menu-team">
+              <legend>Your side</legend>
+              <div class="menu-sizes">
+                <label><input id="menu-team-blue" type="radio" name="team" value="blue" /><span>Blue</span></label>
+                <label><input id="menu-team-red" type="radio" name="team" value="red" /><span>Red</span></label>
+              </div>
+              <p id="menu-team-hint" aria-live="polite"></p>
             </fieldset>
           </div>
           <div id="menu-extras" class="menu-extras" hidden>
@@ -1043,6 +1084,7 @@
         <footer>
           <button id="menu-more" type="button" aria-expanded="false" aria-controls="menu-extras">More options</button>
           <button id="menu-back" type="button" hidden>Back</button>
+          <button id="menu-friend" type="button" hidden>Play with a friend</button>
           <button id="menu-play" type="submit">Start game</button>
         </footer>
       </form>
