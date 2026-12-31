@@ -1,6 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" fill="#111619" />
-  <!-- The defenders' line, broken where the attack goes through. -->
-  <path d="M216 100v80M216 332v80" stroke="#ff9b78" stroke-width="56" stroke-linecap="round" />
-  <path d="M100 256h300M336 192l72 64-72 64" fill="none" stroke="#8fd7ff" stroke-width="44" stroke-linecap="round" stroke-linejoin="round" />
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="13" fill="#0a0b0d" />
+  <!-- A plain B, as the faces of the app's icon can't be made out in a browser tab. Its straight edges are on multiples of
+       4, which are whole pixels in a tab of 16. -->
+  <path
+    d="M12 8H44L52 16V26L46 32L52 38V48L44 56H12z M24 20V28H38L40 26V22L38 20z M24 36V44H38L40 42V38L38 36z"
+    fill="#f4f6f7"
+    fill-rule="evenodd"
+  />
 </svg>
