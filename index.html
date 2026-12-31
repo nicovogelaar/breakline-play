@@ -26,8 +26,8 @@
         true,
       );
     </script>
-    <script type="module" crossorigin src="./assets/index-euLlbwPl.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-DnkeugCG.css">
+    <script type="module" crossorigin src="./assets/index-W6W6ah-b.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DWhu70v0.css">
   </head>
   <body>
     <div id="loading" role="status">
@@ -158,6 +158,9 @@
         <symbol id="icon-chevrons" viewBox="0 0 24 24">
           <path d="M12 2l8.500 7v4L12 6 3.500 13V9zM12 11l8.500 7v4L12 15l-8.500 7v-4z" />
         </symbol>
+        <symbol id="icon-switch" viewBox="0 0 24 24">
+          <path d="M3 4.500h11V1l7 5.500-7 5.500V8.500H3zM21 15.500H10V12l-7 5.500 7 5.500v-3.500h11z" />
+        </symbol>
         <symbol id="icon-advance" viewBox="0 0 24 24">
           <path d="M4 3.500h4.500L16 12l-7.500 8.500H4L11.500 12zM12 3.500h4.500L24 12l-7.500 8.500H12L19.500 12z" />
         </symbol>
@@ -240,7 +243,7 @@
               ><svg class="icon"><use href="#icon-vanguard" /></svg
             ></span>
             <span class="portrait-sign" aria-hidden="true" hidden
-              ><svg class="icon"><use href="#icon-advance" /></svg
+              ><svg class="icon"><use href="#icon-switch" /></svg
             ></span>
             <span class="portrait-info">
               <span class="portrait-name">Vanguard <kbd class="keyboard-hint">Z</kbd></span>
@@ -253,6 +256,7 @@
                 ><span>Arming A</span> <progress aria-label="Vanguard arming A" value="0"></progress
               ></span>
             </span>
+            <span class="portrait-hint" aria-hidden="true" hidden></span>
           </button>
           <button
             id="breacher-portrait"
@@ -266,7 +270,7 @@
               ><svg class="icon"><use href="#icon-breacher" /></svg
             ></span>
             <span class="portrait-sign" aria-hidden="true" hidden
-              ><svg class="icon"><use href="#icon-advance" /></svg
+              ><svg class="icon"><use href="#icon-switch" /></svg
             ></span>
             <span class="portrait-info">
               <span class="portrait-name">Breacher <kbd class="keyboard-hint">X</kbd></span>
@@ -279,6 +283,7 @@
                 ><span>Arming A</span> <progress aria-label="Breacher arming A" value="0"></progress
               ></span>
             </span>
+            <span class="portrait-hint" aria-hidden="true" hidden></span>
           </button>
         </div>
         <div class="timer">
@@ -640,10 +645,11 @@
               <svg class="icon" aria-hidden="true"><use href="#icon-frag" /></svg>
               <span>Frag</span> <small hidden></small> <kbd class="keyboard-hint">5</kbd>
             </button>
-            <button id="weapon-next" class="round bar" type="button" aria-expanded="false" aria-controls="weapons">
+            <button id="open-weapons" class="round bar" type="button" aria-expanded="false" aria-controls="weapons">
               <svg class="icon" aria-hidden="true"><use href="#icon-rifle" /></svg>
               <span>Rifle</span> <small></small> <i class="fuel-bar" aria-hidden="true"></i>
             </button>
+            <p id="weapon-note" class="weapon-note" role="status" hidden></p>
           </div>
           <button id="fire" class="round bar" type="button" aria-keyshortcuts="E" hidden>
             <svg class="icon" aria-hidden="true"><use href="#icon-bullets" /></svg>
@@ -667,6 +673,34 @@
         </div>
       </div>
     </main>
+    <dialog id="fullscreen-offer" class="fullscreen-offer" aria-labelledby="fullscreen-offer-title" tabindex="-1">
+      <h2 id="fullscreen-offer-title">
+        <span class="for-full-screen">Best in full screen</span
+        ><span class="for-home-screen">Best from your home screen</span>
+      </h2>
+      <button id="fullscreen-accept" class="for-full-screen" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" /></svg>Go full
+        screen
+      </button>
+      <ol class="for-home-screen">
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4M7 11H5v10h14V11h-2" /></svg>
+          <span>Tap <b>Share</b>, which may be under <b>•••</b></span>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="4" y="4" width="16" height="16" rx="4" />
+            <path d="M12 8.5v7M8.5 12h7" />
+          </svg>
+          <span>Choose <b>Add to Home Screen</b></span>
+        </li>
+        <li>
+          <img src="./icons/icon.svg" alt="" />
+          <span>Open <b>Breakline</b> from there</span>
+        </li>
+      </ol>
+      <button id="fullscreen-decline" type="button">Keep the browser bars</button>
+    </dialog>
     <div id="pause-screen" class="pause-screen" role="dialog" aria-modal="true" aria-labelledby="pause-title" hidden>
       <div>
         <h2 id="pause-title">Paused</h2>
